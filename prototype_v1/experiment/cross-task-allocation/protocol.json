@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-sol",
+  "effort": "high",
+  "search_budget": {
+    "mode": "time_only",
+    "active_seconds": 7200,
+    "wall_seconds": 86400
+  },
+  "learning_budget": {
+    "mode": "time_only",
+    "active_seconds": 1800,
+    "wall_seconds": 86400
+  },
+  "planner": {
+    "mode": "p1",
+    "proposer_count": 2,
+    "max_workers": 2,
+    "max_rounds": null,
+    "time_only": {
+      "planning_seconds": 300,
+      "worker_seconds": 3600
+    }
+  },
+  "parallel_runs": 3
+}

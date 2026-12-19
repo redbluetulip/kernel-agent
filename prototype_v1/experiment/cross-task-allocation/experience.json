@@ -1,0 +1,52 @@
+[
+  {
+    "cue": "The archive has no qualified candidate, and the workload mix and GPU constraints expose two plausible end-to-end cost regimes, such as fixed launch or data movement costs in small calls and a dependency or parallelism limit in larger calls.",
+    "allocation_advice": "Give one proposer the fastest credible route to a full-contract baseline. Ask another to test a distinct cost hypothesis on a workload regime with meaningful objective weight. Have both identify an early correctness checkpoint. Ask the second proposer for the smallest end-to-end comparison that charges extra launches and intermediate traffic, identifies a compatible control or fallback, and states when to stop. If both independently favor the same baseline, preserve one baseline build and ask what separate uncertainty the other proposal can resolve.",
+    "expected_effect": "Look for an early qualified control and a separately testable alternative whose first result can justify expansion, expose a cost, or close a branch while the control remains usable.",
+    "limitations": "These were two cold starts on one GPU with enough time for several Worker iterations. The implemented branches changed multiple details, and their scores do not isolate the benefit of assigning the slots this way. The unexecuted staging proposal has unknown execution results. Decline a second architecture build when it mostly duplicates the baseline, has little leverage on the workload objective, or lacks a feasible correctness and timing checkpoint.",
+    "scope": {
+      "task_families": [
+        "gdn_fwd",
+        "dsa_decode_fwd"
+      ],
+      "hardware": [
+        "NVIDIA GeForce RTX 4060 Laptop GPU, SM 8.9, 8 GiB"
+      ]
+    },
+    "evidence_strength": "confounded",
+    "status": "active"
+  },
+  {
+    "cue": "A qualified incumbent exists. Archived source-matched variants or a narrow profile suggest a local gain, but same-source repeats, unchanged workload paths, or different instances of the target shape show variation large enough to obscure adoption.",
+    "allocation_advice": "Assign one slot to decide adoption on the affected workloads. Ask for exact archived control and variant IDs, the source difference and unchanged paths, and a small repeated comparison covering the affected workload IDs under the same protocol. Interleave or reverse run order where feasible and report paired full-call ratios and the variation on unchanged paths. Use profiles to explain costs and weight the local result by its contribution to the objective. If a second dispatch fits, give another proposer a single-change experiment on a distinct measured bottleneck or workload regime, anchored to a qualified base with a named first check and a stop condition. Revisit the same perspective when a new control or coverage would resolve a specific uncertainty.",
+    "expected_effect": "The Integrator can tell whether the direction survives repeats, whether the potential gain matters to the full score, and whether to keep the incumbent, qualify a variant, or fund a further experiment.",
+    "limitations": "Separate official runs still exhibited drift, profile replays covered limited inputs, and some workload IDs moved in opposite directions. An apparent local gain can coexist with a worse whole-task score. A change that improves a resource counter or a replayed stage can still lose end to end. Decline a dedicated repeat when a matched result has already resolved the decision, the affected workloads carry too little weight to change it, or a valid comparison cannot fit. A missing proposal or an Integrator-authored substitute gives no result for the intended proposal.",
+    "scope": {
+      "task_families": [
+        "gdn_fwd",
+        "dsa_decode_fwd"
+      ],
+      "hardware": [
+        "NVIDIA GeForce RTX 4060 Laptop GPU, SM 8.9, 8 GiB"
+      ]
+    },
+    "evidence_strength": "observational",
+    "status": "active"
+  },
+  {
+    "cue": "A qualified fallback and archived variants exist, the remaining active time after planning plausibly fits one small Worker experiment, and earlier receipts show that the desired paired diagnostic may be hard to retrieve through the permitted tools.",
+    "allocation_advice": "Give one slot the question of which adoption decision can be closed in one dispatch. Ask for a minimal comparison using available archived versions, the authorized measurement that will actually return the needed timing, its coverage, and the cost of compilation, retiming and full qualification. Give another required slot an independent feasibility check or a self-contained alternative with a cheaper first result. Ask both to put the first action and stopping condition up front and distinguish essential work from optional follow-up. Where paired diagnostics are unavailable, propose an official retest if it fits or a correctness-only checkpoint with its limits stated. Keep timing assertions outside the production entry point and make any second branch contingent on time after the first usable result.",
+    "expected_effect": "The Integrator can choose one experiment with a usable first receipt and a clear fallback. A time-limited run can leave interpretable evidence about coverage, correctness, or performance even if no new candidate is qualified.",
+    "limitations": "The late run obtained a passing scoped check and a scoped profile, so a fresh probe can make progress under a tight budget. Those receipts leave the full-workload result unresolved, and the uncompleted archived comparison leaves its execution outcome unknown. This case does not show which question would have paid off first. Decline this restriction when the permitted comparison is already established and the actual post-planning budget covers independent tests and qualification.",
+    "scope": {
+      "task_families": [
+        "gdn_fwd"
+      ],
+      "hardware": [
+        "NVIDIA GeForce RTX 4060 Laptop GPU, SM 8.9, 8 GiB"
+      ]
+    },
+    "evidence_strength": "observational",
+    "status": "active"
+  }
+]

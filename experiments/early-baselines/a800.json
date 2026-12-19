@@ -1,0 +1,42 @@
+{
+  "atrex_fast": {
+    "tasks": 30,
+    "blocked_v0": 4,
+    "pretrial_blocked": 3,
+    "three_trials": 23,
+    "two_trials": 0,
+    "trial_attempts": 69,
+    "selected_distribution": [
+      5,
+      5,
+      10
+    ],
+    "selected_tasks": 20,
+    "first_round_operators": [
+      "fused_add_rms_norm",
+      "attention_forward",
+      "causal_conv1d",
+      "gated_delta_rule_update",
+      "mrope"
+    ]
+  },
+  "simple_loop": {
+    "tasks": 30,
+    "blocked_v0": 4,
+    "pretrial_blocked": 0,
+    "three_trials": 25,
+    "two_trials": 1,
+    "trial_attempts": 77,
+    "selected_distribution": [
+      3,
+      11,
+      8
+    ],
+    "selected_tasks": 22,
+    "first_round_operators": [
+      "fused_add_rms_norm",
+      "mla_decode_attention",
+      "silu_and_mul"
+    ]
+  }
+}

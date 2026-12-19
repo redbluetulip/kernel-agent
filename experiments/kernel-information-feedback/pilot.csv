@@ -1,0 +1,13 @@
+id,task,shape,repeat,arm,order,correct,measured_candidate_speedup,deployment_utility_with_baseline_fallback
+gdn_fwd-t8192_n20-r1-raw_metrics,gdn_fwd,t8192_n20,1,raw_metrics,0,True,4.448895250125174,4.448895250125174
+gdn_fwd-t8192_n20-r1-grouped_metrics,gdn_fwd,t8192_n20,1,grouped_metrics,1,True,7.509495545482765,7.509495545482765
+gdn_fwd-t8192_n20-r1-feedback_only,gdn_fwd,t8192_n20,1,feedback_only,2,True,4.005960726615498,4.005960726615498
+gdn_fwd-t5709_n2-r1-grouped_metrics,gdn_fwd,t5709_n2,1,grouped_metrics,3,True,5.314652546375114,5.314652546375114
+gdn_fwd-t5709_n2-r1-feedback_only,gdn_fwd,t5709_n2,1,feedback_only,4,True,5.140029707496145,5.140029707496145
+gdn_fwd-t5709_n2-r1-raw_metrics,gdn_fwd,t5709_n2,1,raw_metrics,5,True,4.990241434155133,4.990241434155133
+dsa_decode_fwd-t2_topk2048-r1-feedback_only,dsa_decode_fwd,t2_topk2048,1,feedback_only,6,True,5.363636318537453,5.363636318537453
+dsa_decode_fwd-t2_topk2048-r1-raw_metrics,dsa_decode_fwd,t2_topk2048,1,raw_metrics,7,True,2.7096774344973107,2.7096774344973107
+dsa_decode_fwd-t2_topk2048-r1-grouped_metrics,dsa_decode_fwd,t2_topk2048,1,grouped_metrics,8,True,3.568116019174617,3.568116019174617
+gdn_fwd-t8192_n20-r1-raw_ncu,gdn_fwd,t8192_n20,1,raw_ncu,0,True,5.764090309467106,5.764090309467106
+gdn_fwd-t5709_n2-r1-raw_ncu,gdn_fwd,t5709_n2,1,raw_ncu,1,True,4.550752531105404,4.550752531105404
+dsa_decode_fwd-t2_topk2048-r1-raw_ncu,dsa_decode_fwd,t2_topk2048,1,raw_ncu,2,True,4.59090895561236,4.59090895561236

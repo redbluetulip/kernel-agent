@@ -1,0 +1,5 @@
+[
+  "Inspect the most promising existing route and propose a concrete, evidence-bounded refinement. At cold start derive a viable initial route from the task.",
+  "Reconsider the operator semantics and propose a useful alternative route or diagnostic that tests an assumption shared by current candidates. Retain the complete workload objective.",
+  "Look for a local mechanism or overlooked failure in historical candidates that could be reused. Check compatibility before proposing composition; if no such evidence exists, identify a missing experiment."
+]

@@ -1,0 +1,1024 @@
+{
+  "task": {
+    "id": "gdn_fwd",
+    "name": "gdn_prefill_qk4_v8_d128_k_last",
+    "axes": {
+      "total_seq_len": {
+        "type": "var"
+      },
+      "num_seqs": {
+        "type": "var"
+      },
+      "num_q_heads": {
+        "type": "const",
+        "value": 4,
+        "description": "Number of query heads (same as key heads in GVA mode, TP=4, 16/4=4)."
+      },
+      "num_k_heads": {
+        "type": "const",
+        "value": 4,
+        "description": "Number of key heads (TP=4, 16/4=4)."
+      },
+      "num_v_heads": {
+        "type": "const",
+        "value": 8,
+        "description": "Number of value heads (GVA: more value heads than query heads, TP=4, 32/4=8)."
+      },
+      "head_size": {
+        "type": "const",
+        "value": 128
+      },
+      "len_cu_seqlens": {
+        "type": "var",
+        "description": "Length of cu_seqlens array (num_seqs + 1)."
+      }
+    },
+    "constraints": [
+      "len_cu_seqlens == num_seqs + 1",
+      "total_seq_len == cu_seqlens[-1].item()"
+    ],
+    "inputs": {
+      "q": {
+        "shape": [
+          "total_seq_len",
+          "num_q_heads",
+          "head_size"
+        ],
+        "dtype": "bfloat16",
+        "description": "Query tensor."
+      },
+      "k": {
+        "shape": [
+          "total_seq_len",
+          "num_k_heads",
+          "head_size"
+        ],
+        "dtype": "bfloat16",
+        "description": "Key tensor."
+      },
+      "v": {
+        "shape": [
+          "total_seq_len",
+          "num_v_heads",
+          "head_size"
+        ],
+        "dtype": "bfloat16",
+        "description": "Value tensor."
+      },
+      "state": {
+        "shape": [
+          "num_seqs",
+          "num_v_heads",
+          "head_size",
+          "head_size"
+        ],
+        "dtype": "float32",
+        "description": "Recurrent state in k-last layout [N, H, V, K].",
+        "optional": true
+      },
+      "A_log": {
+        "shape": [
+          "num_v_heads"
+        ],
+        "dtype": "float32",
+        "description": "Log decay parameter (learnable). Used to compute g = exp(-exp(A_log) * softplus(a + dt_bias))."
+      },
+      "a": {
+        "shape": [
+          "total_seq_len",
+          "num_v_heads"
+        ],
+        "dtype": "bfloat16",
+        "description": "Input-dependent decay from projection."
+      },
+      "dt_bias": {
+        "shape": [
+          "num_v_heads"
+        ],
+        "dtype": "float32",
+        "description": "Decay bias (learnable). Added to 'a' before softplus."
+      },
+      "b": {
+        "shape": [
+          "total_seq_len",
+          "num_v_heads"
+        ],
+        "dtype": "bfloat16",
+        "description": "Update gate input from projection. beta = sigmoid(b)."
+      },
+      "cu_seqlens": {
+        "shape": [
+          "len_cu_seqlens"
+        ],
+        "dtype": "int64",
+        "description": "Cumulative sequence lengths for variable-length batching."
+      },
+      "scale": {
+        "shape": null,
+        "dtype": "float32",
+        "description": "Scale factor. Default is 1/sqrt(head_size)."
+      }
+    },
+    "outputs": {
+      "output": {
+        "shape": [
+          "total_seq_len",
+          "num_v_heads",
+          "head_size"
+        ],
+        "dtype": "bfloat16",
+        "description": "Attention output. Shape follows num_v_heads in GVA mode."
+      },
+      "new_state": {
+        "shape": [
+          "num_seqs",
+          "num_v_heads",
+          "head_size",
+          "head_size"
+        ],
+        "dtype": "float32",
+        "description": "Updated recurrent state in k-last layout [N, H, V, K]."
+      }
+    },
+    "shape_ids": [
+      "t6_n1",
+      "t134_n1",
+      "t8192_n32",
+      "t8192_n34",
+      "t4124_n15",
+      "t8192_n25",
+      "t8192_n48",
+      "t8192_n38",
+      "t8192_n20",
+      "t8192_n56",
+      "t8192_n37",
+      "t8192_n35",
+      "t8192_n43",
+      "t8192_n57",
+      "t8192_n39",
+      "t3999_n13",
+      "t32_n2",
+      "t16_n1",
+      "t40_n2",
+      "t49_n1",
+      "t1377_n1",
+      "t3271_n2",
+      "t983_n2",
+      "t46_n2",
+      "t202_n3",
+      "t239_n3",
+      "t294_n3",
+      "t91_n2",
+      "t132_n2",
+      "t341_n2",
+      "t2107_n1",
+      "t1592_n3",
+      "t139_n3",
+      "t116_n1",
+      "t185_n2",
+      "t81_n2",
+      "t82_n3",
+      "t1800_n3",
+      "t35_n2",
+      "t3028_n5",
+      "t61_n1",
+      "t35_n1",
+      "t461_n2",
+      "t832_n4",
+      "t2857_n3",
+      "t30_n1",
+      "t114_n2",
+      "t31_n1",
+      "t255_n3",
+      "t24_n1",
+      "t97_n1",
+      "t574_n2",
+      "t92_n1",
+      "t85_n2",
+      "t79_n1",
+      "t401_n4",
+      "t12_n1",
+      "t18_n1",
+      "t1796_n3",
+      "t973_n3",
+      "t248_n2",
+      "t2040_n2",
+      "t48_n1",
+      "t118_n2",
+      "t76_n2",
+      "t67_n1",
+      "t68_n1",
+      "t13_n1",
+      "t525_n1",
+      "t5709_n2",
+      "t14_n1",
+      "t661_n3",
+      "t959_n4",
+      "t28_n2",
+      "t42_n2",
+      "t2284_n3",
+      "t23_n1"
+    ],
+    "shape_set": {
+      "t6_n1": {
+        "total_seq_len": 6,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      },
+      "t134_n1": {
+        "total_seq_len": 134,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      },
+      "t8192_n32": {
+        "total_seq_len": 8192,
+        "num_seqs": 32,
+        "len_cu_seqlens": 33
+      },
+      "t8192_n34": {
+        "total_seq_len": 8192,
+        "num_seqs": 34,
+        "len_cu_seqlens": 35
+      },
+      "t4124_n15": {
+        "total_seq_len": 4124,
+        "num_seqs": 15,
+        "len_cu_seqlens": 16
+      },
+      "t8192_n25": {
+        "total_seq_len": 8192,
+        "num_seqs": 25,
+        "len_cu_seqlens": 26
+      },
+      "t8192_n48": {
+        "total_seq_len": 8192,
+        "num_seqs": 48,
+        "len_cu_seqlens": 49
+      },
+      "t8192_n38": {
+        "total_seq_len": 8192,
+        "num_seqs": 38,
+        "len_cu_seqlens": 39
+      },
+      "t8192_n20": {
+        "total_seq_len": 8192,
+        "num_seqs": 20,
+        "len_cu_seqlens": 21
+      },
+      "t8192_n56": {
+        "total_seq_len": 8192,
+        "num_seqs": 56,
+        "len_cu_seqlens": 57
+      },
+      "t8192_n37": {
+        "total_seq_len": 8192,
+        "num_seqs": 37,
+        "len_cu_seqlens": 38
+      },
+      "t8192_n35": {
+        "total_seq_len": 8192,
+        "num_seqs": 35,
+        "len_cu_seqlens": 36
+      },
+      "t8192_n43": {
+        "total_seq_len": 8192,
+        "num_seqs": 43,
+        "len_cu_seqlens": 44
+      },
+      "t8192_n57": {
+        "total_seq_len": 8192,
+        "num_seqs": 57,
+        "len_cu_seqlens": 58
+      },
+      "t8192_n39": {
+        "total_seq_len": 8192,
+        "num_seqs": 39,
+        "len_cu_seqlens": 40
+      },
+      "t3999_n13": {
+        "total_seq_len": 3999,
+        "num_seqs": 13,
+        "len_cu_seqlens": 14
+      },
+      "t32_n2": {
+        "total_seq_len": 32,
+        "num_seqs": 2,
+        "len_cu_seqlens": 3
+      },
+      "t16_n1": {
+        "total_seq_len": 16,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      },
+      "t40_n2": {
+        "total_seq_len": 40,
+        "num_seqs": 2,
+        "len_cu_seqlens": 3
+      },
+      "t49_n1": {
+        "total_seq_len": 49,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      },
+      "t1377_n1": {
+        "total_seq_len": 1377,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      },
+      "t3271_n2": {
+        "total_seq_len": 3271,
+        "num_seqs": 2,
+        "len_cu_seqlens": 3
+      },
+      "t983_n2": {
+        "total_seq_len": 983,
+        "num_seqs": 2,
+        "len_cu_seqlens": 3
+      },
+      "t46_n2": {
+        "total_seq_len": 46,
+        "num_seqs": 2,
+        "len_cu_seqlens": 3
+      },
+      "t202_n3": {
+        "total_seq_len": 202,
+        "num_seqs": 3,
+        "len_cu_seqlens": 4
+      },
+      "t239_n3": {
+        "total_seq_len": 239,
+        "num_seqs": 3,
+        "len_cu_seqlens": 4
+      },
+      "t294_n3": {
+        "total_seq_len": 294,
+        "num_seqs": 3,
+        "len_cu_seqlens": 4
+      },
+      "t91_n2": {
+        "total_seq_len": 91,
+        "num_seqs": 2,
+        "len_cu_seqlens": 3
+      },
+      "t132_n2": {
+        "total_seq_len": 132,
+        "num_seqs": 2,
+        "len_cu_seqlens": 3
+      },
+      "t341_n2": {
+        "total_seq_len": 341,
+        "num_seqs": 2,
+        "len_cu_seqlens": 3
+      },
+      "t2107_n1": {
+        "total_seq_len": 2107,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      },
+      "t1592_n3": {
+        "total_seq_len": 1592,
+        "num_seqs": 3,
+        "len_cu_seqlens": 4
+      },
+      "t139_n3": {
+        "total_seq_len": 139,
+        "num_seqs": 3,
+        "len_cu_seqlens": 4
+      },
+      "t116_n1": {
+        "total_seq_len": 116,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      },
+      "t185_n2": {
+        "total_seq_len": 185,
+        "num_seqs": 2,
+        "len_cu_seqlens": 3
+      },
+      "t81_n2": {
+        "total_seq_len": 81,
+        "num_seqs": 2,
+        "len_cu_seqlens": 3
+      },
+      "t82_n3": {
+        "total_seq_len": 82,
+        "num_seqs": 3,
+        "len_cu_seqlens": 4
+      },
+      "t1800_n3": {
+        "total_seq_len": 1800,
+        "num_seqs": 3,
+        "len_cu_seqlens": 4
+      },
+      "t35_n2": {
+        "total_seq_len": 35,
+        "num_seqs": 2,
+        "len_cu_seqlens": 3
+      },
+      "t3028_n5": {
+        "total_seq_len": 3028,
+        "num_seqs": 5,
+        "len_cu_seqlens": 6
+      },
+      "t61_n1": {
+        "total_seq_len": 61,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      },
+      "t35_n1": {
+        "total_seq_len": 35,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      },
+      "t461_n2": {
+        "total_seq_len": 461,
+        "num_seqs": 2,
+        "len_cu_seqlens": 3
+      },
+      "t832_n4": {
+        "total_seq_len": 832,
+        "num_seqs": 4,
+        "len_cu_seqlens": 5
+      },
+      "t2857_n3": {
+        "total_seq_len": 2857,
+        "num_seqs": 3,
+        "len_cu_seqlens": 4
+      },
+      "t30_n1": {
+        "total_seq_len": 30,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      },
+      "t114_n2": {
+        "total_seq_len": 114,
+        "num_seqs": 2,
+        "len_cu_seqlens": 3
+      },
+      "t31_n1": {
+        "total_seq_len": 31,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      },
+      "t255_n3": {
+        "total_seq_len": 255,
+        "num_seqs": 3,
+        "len_cu_seqlens": 4
+      },
+      "t24_n1": {
+        "total_seq_len": 24,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      },
+      "t97_n1": {
+        "total_seq_len": 97,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      },
+      "t574_n2": {
+        "total_seq_len": 574,
+        "num_seqs": 2,
+        "len_cu_seqlens": 3
+      },
+      "t92_n1": {
+        "total_seq_len": 92,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      },
+      "t85_n2": {
+        "total_seq_len": 85,
+        "num_seqs": 2,
+        "len_cu_seqlens": 3
+      },
+      "t79_n1": {
+        "total_seq_len": 79,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      },
+      "t401_n4": {
+        "total_seq_len": 401,
+        "num_seqs": 4,
+        "len_cu_seqlens": 5
+      },
+      "t12_n1": {
+        "total_seq_len": 12,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      },
+      "t18_n1": {
+        "total_seq_len": 18,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      },
+      "t1796_n3": {
+        "total_seq_len": 1796,
+        "num_seqs": 3,
+        "len_cu_seqlens": 4
+      },
+      "t973_n3": {
+        "total_seq_len": 973,
+        "num_seqs": 3,
+        "len_cu_seqlens": 4
+      },
+      "t248_n2": {
+        "total_seq_len": 248,
+        "num_seqs": 2,
+        "len_cu_seqlens": 3
+      },
+      "t2040_n2": {
+        "total_seq_len": 2040,
+        "num_seqs": 2,
+        "len_cu_seqlens": 3
+      },
+      "t48_n1": {
+        "total_seq_len": 48,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      },
+      "t118_n2": {
+        "total_seq_len": 118,
+        "num_seqs": 2,
+        "len_cu_seqlens": 3
+      },
+      "t76_n2": {
+        "total_seq_len": 76,
+        "num_seqs": 2,
+        "len_cu_seqlens": 3
+      },
+      "t67_n1": {
+        "total_seq_len": 67,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      },
+      "t68_n1": {
+        "total_seq_len": 68,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      },
+      "t13_n1": {
+        "total_seq_len": 13,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      },
+      "t525_n1": {
+        "total_seq_len": 525,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      },
+      "t5709_n2": {
+        "total_seq_len": 5709,
+        "num_seqs": 2,
+        "len_cu_seqlens": 3
+      },
+      "t14_n1": {
+        "total_seq_len": 14,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      },
+      "t661_n3": {
+        "total_seq_len": 661,
+        "num_seqs": 3,
+        "len_cu_seqlens": 4
+      },
+      "t959_n4": {
+        "total_seq_len": 959,
+        "num_seqs": 4,
+        "len_cu_seqlens": 5
+      },
+      "t28_n2": {
+        "total_seq_len": 28,
+        "num_seqs": 2,
+        "len_cu_seqlens": 3
+      },
+      "t42_n2": {
+        "total_seq_len": 42,
+        "num_seqs": 2,
+        "len_cu_seqlens": 3
+      },
+      "t2284_n3": {
+        "total_seq_len": 2284,
+        "num_seqs": 3,
+        "len_cu_seqlens": 4
+      },
+      "t23_n1": {
+        "total_seq_len": 23,
+        "num_seqs": 1,
+        "len_cu_seqlens": 2
+      }
+    },
+    "workloads": {
+      "t6_n1": [
+        "77daf91d-0660-4c4b-8c32-336a69281cd9"
+      ],
+      "t134_n1": [
+        "ba08a83e-e151-4e16-bc70-abee6851604c",
+        "c7846f96-c9ff-44d3-94ab-5eab99a1431b"
+      ],
+      "t8192_n32": [
+        "d0ce7b5d-49e2-4a0b-b2ce-a087139b7d6b",
+        "5835a2bc-8d60-43fc-b1ed-d4729ea62693"
+      ],
+      "t8192_n34": [
+        "5b8a0e4b-5ed7-45d0-aec3-c2c154e515b1",
+        "5d3fc66a-6bba-4602-8319-a1da07045354"
+      ],
+      "t4124_n15": [
+        "4b6143dd-0e5f-499f-93cb-076d9635bcd0"
+      ],
+      "t8192_n25": [
+        "cc310f94-60ea-4dcd-9e63-135dea91b83a"
+      ],
+      "t8192_n48": [
+        "d49df0b2-7838-4865-9a51-7ec7877fe27f"
+      ],
+      "t8192_n38": [
+        "e9e1e445-b41a-404b-a20f-bc869acc6cf0",
+        "b8c8dc3c-3dfe-4334-a784-c477213e2f1a"
+      ],
+      "t8192_n20": [
+        "a9540651-862b-44af-ad75-57e2d9caf37a"
+      ],
+      "t8192_n56": [
+        "06f21bb1-6cbd-4d55-b620-fb4d62181a71"
+      ],
+      "t8192_n37": [
+        "c2931c92-bbe9-43d9-bc55-9aed77901266"
+      ],
+      "t8192_n35": [
+        "618df04a-540c-42fd-b2ce-285dfdf78422"
+      ],
+      "t8192_n43": [
+        "26244fb4-d295-4d4b-bf61-235d17fd0149",
+        "a2629e02-611f-4264-8ee7-5c431f5fee4f"
+      ],
+      "t8192_n57": [
+        "9a5d694b-7d4c-4ee6-8315-a13053ab6f92"
+      ],
+      "t8192_n39": [
+        "410794d4-6f70-4bb4-aed1-4669be9a610f"
+      ],
+      "t3999_n13": [
+        "7ba9d519-7c0b-4eac-b2ad-ae403dce2f95"
+      ],
+      "t32_n2": [
+        "043e74e4-0297-4988-808a-0090be48a90e"
+      ],
+      "t16_n1": [
+        "ef9515b6-ad88-4a3e-bd89-31384ddd53ad",
+        "f622a11d-8b79-40b6-9949-5509afe827c8",
+        "339a7ff4-0a55-40d0-99d1-f33e3b1ffe4a"
+      ],
+      "t40_n2": [
+        "1cf8e175-9f87-4add-984a-6c87a380fe9d"
+      ],
+      "t49_n1": [
+        "9343fd82-a06d-493a-9918-1044b0c1cbd1",
+        "2c9693b4-6375-459a-a29f-650c24abe472",
+        "27f44fd6-0b0d-44bc-a771-617fd3e9e61c"
+      ],
+      "t1377_n1": [
+        "f4926229-e4ba-49a3-8b2f-df2ec79c333b"
+      ],
+      "t3271_n2": [
+        "109addb1-15e0-4ff2-9b39-df3e79746af0"
+      ],
+      "t983_n2": [
+        "c5257f65-c411-4dbb-9dc1-ad4abcf00254",
+        "f5619793-6267-4a96-8a23-6c6a937183e7"
+      ],
+      "t46_n2": [
+        "fdf5f1f4-1135-4d3f-99e4-8965958317fc"
+      ],
+      "t202_n3": [
+        "87bff084-1b7a-478e-99fd-5952c989d80e"
+      ],
+      "t239_n3": [
+        "e92dafeb-3d50-4bce-90c3-6d0172e189d3"
+      ],
+      "t294_n3": [
+        "1d0cc342-9e3d-41e3-9ade-532551f86c17"
+      ],
+      "t91_n2": [
+        "1b441950-6f77-4565-bada-12294714fb26",
+        "19c6ab20-df55-4b2c-b9a7-d76870b50e3e"
+      ],
+      "t132_n2": [
+        "25d9c14d-90ad-442d-8b0f-9452ad198832"
+      ],
+      "t341_n2": [
+        "3215fe5f-4a3b-4eb6-af20-4e17368d87a9"
+      ],
+      "t2107_n1": [
+        "6f1ad833-3d8a-4613-b5bd-a5d69263db1d"
+      ],
+      "t1592_n3": [
+        "e44ba4d3-b2d7-4a2a-b860-0fcbdda6c351"
+      ],
+      "t139_n3": [
+        "fc7a2bcb-25d4-4840-a095-959499223267",
+        "5d26ac5b-3c04-409d-a80d-5f1ac455916c"
+      ],
+      "t116_n1": [
+        "ed66c791-0393-45d5-946b-4cd5d3e8b395"
+      ],
+      "t185_n2": [
+        "ba95d412-06d5-47d9-99b8-185146c2f869"
+      ],
+      "t81_n2": [
+        "078a41ea-3a59-4b4f-b3c2-95cb6e538a6e"
+      ],
+      "t82_n3": [
+        "d2b5a221-f890-4cdd-83bc-bdbff1f0d0b0"
+      ],
+      "t1800_n3": [
+        "aaa378be-7365-4381-b2d3-35951ef88c7a",
+        "c2bb4f66-6955-4e0f-b223-b802c1cd2348"
+      ],
+      "t35_n2": [
+        "f2f01c2c-3327-4cae-a0d6-a12ec0e94fc3",
+        "1aa8cf18-0fca-4e32-a7ff-7ed29d24a3d2"
+      ],
+      "t3028_n5": [
+        "15856e8c-d105-478d-b0de-4ef8141b5a77"
+      ],
+      "t61_n1": [
+        "a39aa135-dd03-4abb-862d-020cf52fc7dd"
+      ],
+      "t35_n1": [
+        "d8f4a9ae-d391-4f70-8069-f5deb510a2d1",
+        "d3dc3577-8a65-4937-a63a-4aa7204181a7"
+      ],
+      "t461_n2": [
+        "ce832e76-c4c2-421f-ad75-ebda2032c401"
+      ],
+      "t832_n4": [
+        "6fbc155c-fcd0-4423-b1bf-970eef91d99b"
+      ],
+      "t2857_n3": [
+        "a87ded8a-8202-405c-8ced-17521a8c8379"
+      ],
+      "t30_n1": [
+        "62447caf-853a-4bf8-a62e-d12885248881",
+        "977d19f8-5d0f-4c19-91e0-b05b500b34fc",
+        "02c1e5f0-0d21-4c3c-a22d-40ad45a93549"
+      ],
+      "t114_n2": [
+        "fd072ba6-2190-4ce6-b96c-5212d4caf6a0",
+        "35ea9bbe-0189-4089-878c-4fc21461297e"
+      ],
+      "t31_n1": [
+        "d5f5c00c-c159-45c8-aa2a-2bb8a00e2fe8"
+      ],
+      "t255_n3": [
+        "d5aa60dc-f159-4d02-a1d4-f68bd2a62f33"
+      ],
+      "t24_n1": [
+        "28b70283-08fd-4eb9-8831-147abbf8d0f2"
+      ],
+      "t97_n1": [
+        "73b8cc85-11ec-4ac4-8469-fce7b52ee44a",
+        "2683c087-e726-4a48-af25-674a95a889f2"
+      ],
+      "t574_n2": [
+        "4b94d568-35ce-45a5-91eb-f8dc4b7077a7"
+      ],
+      "t92_n1": [
+        "a0eb2dc2-9de3-47fc-8ab4-0beee6150015"
+      ],
+      "t85_n2": [
+        "f3d30cb9-65d2-452a-92ef-10fb8b78473d"
+      ],
+      "t79_n1": [
+        "7a7deca8-255f-4400-9fc6-367d4671ddcc"
+      ],
+      "t401_n4": [
+        "5a91aa02-8cee-49f9-aa2b-145d6e254ee4"
+      ],
+      "t12_n1": [
+        "8e7ef744-5f4e-40e7-aae3-471e013657bd"
+      ],
+      "t18_n1": [
+        "85d7becb-2969-4cc8-9120-1ec26a78d258"
+      ],
+      "t1796_n3": [
+        "e286a4f4-4a93-43bd-9465-b2915f0f8f96"
+      ],
+      "t973_n3": [
+        "08d4f2c4-dd07-4cc0-9d93-975c91b17577",
+        "9c1ef562-578a-4df4-986e-e0c1aaa4727a"
+      ],
+      "t248_n2": [
+        "bfd8f7b6-3953-46c3-af04-409b2fbe353c"
+      ],
+      "t2040_n2": [
+        "c358edcd-3fda-43bb-98a2-ac32da9038b6"
+      ],
+      "t48_n1": [
+        "f203fdcd-6b72-4687-9fcf-a010066eab5c"
+      ],
+      "t118_n2": [
+        "33a38713-868b-43f7-8d75-fbe472e30387"
+      ],
+      "t76_n2": [
+        "3a77dfec-f1c1-40aa-82e4-fafdfc84e540",
+        "ea27be17-3dfa-423e-aa85-e9001c24daed",
+        "cd979341-7112-4887-a2f3-dfb269a49bbc"
+      ],
+      "t67_n1": [
+        "49ef89d2-da00-4cd5-b912-708cbfc7106d"
+      ],
+      "t68_n1": [
+        "056224b8-0a27-4634-b93b-36beb658e135"
+      ],
+      "t13_n1": [
+        "685d26ff-9ad1-4378-b15a-b279d2db1bcb"
+      ],
+      "t525_n1": [
+        "352c9ace-2650-481f-ab51-69394fd0f366"
+      ],
+      "t5709_n2": [
+        "07aa7922-1848-48a9-830a-54216b5553b3"
+      ],
+      "t14_n1": [
+        "eaa0fd47-ac57-47d0-a896-e3b1a914a5da"
+      ],
+      "t661_n3": [
+        "f105eda8-d047-4624-90a2-f5d5039e2f4e"
+      ],
+      "t959_n4": [
+        "43bf9699-adb3-4161-b741-8ff07b553336",
+        "54856fec-3b50-4866-815d-19bfa16cf58b"
+      ],
+      "t28_n2": [
+        "2ba465c0-7405-4bf1-ba4e-7d632d95f141"
+      ],
+      "t42_n2": [
+        "1efaf2a9-05db-4737-8f41-6880ba1bb487"
+      ],
+      "t2284_n3": [
+        "a01a3f93-19b0-4b12-95e3-6132a41d628e"
+      ],
+      "t23_n1": [
+        "cc241d2e-f8b7-448f-95ec-1d5d2809c068"
+      ]
+    },
+    "weights": {
+      "t6_n1": 0.012987012987012988,
+      "t134_n1": 0.012987012987012988,
+      "t8192_n32": 0.012987012987012988,
+      "t8192_n34": 0.012987012987012988,
+      "t4124_n15": 0.012987012987012988,
+      "t8192_n25": 0.012987012987012988,
+      "t8192_n48": 0.012987012987012988,
+      "t8192_n38": 0.012987012987012988,
+      "t8192_n20": 0.012987012987012988,
+      "t8192_n56": 0.012987012987012988,
+      "t8192_n37": 0.012987012987012988,
+      "t8192_n35": 0.012987012987012988,
+      "t8192_n43": 0.012987012987012988,
+      "t8192_n57": 0.012987012987012988,
+      "t8192_n39": 0.012987012987012988,
+      "t3999_n13": 0.012987012987012988,
+      "t32_n2": 0.012987012987012988,
+      "t16_n1": 0.012987012987012988,
+      "t40_n2": 0.012987012987012988,
+      "t49_n1": 0.012987012987012988,
+      "t1377_n1": 0.012987012987012988,
+      "t3271_n2": 0.012987012987012988,
+      "t983_n2": 0.012987012987012988,
+      "t46_n2": 0.012987012987012988,
+      "t202_n3": 0.012987012987012988,
+      "t239_n3": 0.012987012987012988,
+      "t294_n3": 0.012987012987012988,
+      "t91_n2": 0.012987012987012988,
+      "t132_n2": 0.012987012987012988,
+      "t341_n2": 0.012987012987012988,
+      "t2107_n1": 0.012987012987012988,
+      "t1592_n3": 0.012987012987012988,
+      "t139_n3": 0.012987012987012988,
+      "t116_n1": 0.012987012987012988,
+      "t185_n2": 0.012987012987012988,
+      "t81_n2": 0.012987012987012988,
+      "t82_n3": 0.012987012987012988,
+      "t1800_n3": 0.012987012987012988,
+      "t35_n2": 0.012987012987012988,
+      "t3028_n5": 0.012987012987012988,
+      "t61_n1": 0.012987012987012988,
+      "t35_n1": 0.012987012987012988,
+      "t461_n2": 0.012987012987012988,
+      "t832_n4": 0.012987012987012988,
+      "t2857_n3": 0.012987012987012988,
+      "t30_n1": 0.012987012987012988,
+      "t114_n2": 0.012987012987012988,
+      "t31_n1": 0.012987012987012988,
+      "t255_n3": 0.012987012987012988,
+      "t24_n1": 0.012987012987012988,
+      "t97_n1": 0.012987012987012988,
+      "t574_n2": 0.012987012987012988,
+      "t92_n1": 0.012987012987012988,
+      "t85_n2": 0.012987012987012988,
+      "t79_n1": 0.012987012987012988,
+      "t401_n4": 0.012987012987012988,
+      "t12_n1": 0.012987012987012988,
+      "t18_n1": 0.012987012987012988,
+      "t1796_n3": 0.012987012987012988,
+      "t973_n3": 0.012987012987012988,
+      "t248_n2": 0.012987012987012988,
+      "t2040_n2": 0.012987012987012988,
+      "t48_n1": 0.012987012987012988,
+      "t118_n2": 0.012987012987012988,
+      "t76_n2": 0.012987012987012988,
+      "t67_n1": 0.012987012987012988,
+      "t68_n1": 0.012987012987012988,
+      "t13_n1": 0.012987012987012988,
+      "t525_n1": 0.012987012987012988,
+      "t5709_n2": 0.012987012987012988,
+      "t14_n1": 0.012987012987012988,
+      "t661_n3": 0.012987012987012988,
+      "t959_n4": 0.012987012987012988,
+      "t28_n2": 0.012987012987012988,
+      "t42_n2": 0.012987012987012988,
+      "t2284_n3": 0.012987012987012988,
+      "t23_n1": 0.012987012987012988
+    },
+    "reference_us": {
+      "t6_n1": 2266.112089157104,
+      "t134_n1": 42855.60801595714,
+      "t8192_n32": 2381817.929448259,
+      "t8192_n34": 2572654.146376652,
+      "t4124_n15": 1234924.6826171868,
+      "t8192_n25": 2646215.5761718764,
+      "t8192_n48": 2566482.1777343764,
+      "t8192_n38": 2836672.2924271068,
+      "t8192_n20": 2313549.8046874995,
+      "t8192_n56": 2483178.466796873,
+      "t8192_n37": 2300618.6523437505,
+      "t8192_n35": 2340500.48828125,
+      "t8192_n43": 2381338.6171296365,
+      "t8192_n57": 2609578.125,
+      "t8192_n39": 2561531.7382812486,
+      "t3999_n13": 1178158.935546875,
+      "t32_n2": 9837.59975433349,
+      "t16_n1": 4136.983697491084,
+      "t40_n2": 9060.35232543945,
+      "t49_n1": 14341.88097981395,
+      "t1377_n1": 395208.7097167971,
+      "t3271_n2": 981932.922363282,
+      "t983_n2": 286973.23112192296,
+      "t46_n2": 15493.215560913097,
+      "t202_n3": 62893.054962158196,
+      "t239_n3": 65440.834045410185,
+      "t294_n3": 79082.43560791011,
+      "t91_n2": 33789.728378134234,
+      "t132_n2": 41572.22366333011,
+      "t341_n2": 99748.86322021479,
+      "t2107_n1": 613600.4028320315,
+      "t1592_n3": 477756.40869140584,
+      "t139_n3": 39609.55702653303,
+      "t116_n1": 38841.34292602542,
+      "t185_n2": 47424.51095581057,
+      "t81_n2": 23894.016265869144,
+      "t82_n3": 21068.79997253416,
+      "t1800_n3": 530588.0921709328,
+      "t35_n2": 8421.97632036006,
+      "t3028_n5": 857225.2197265623,
+      "t61_n1": 18968.576431274418,
+      "t35_n1": 9368.92756896656,
+      "t461_n2": 120849.41101074217,
+      "t832_n4": 234770.8129882813,
+      "t2857_n3": 856344.6044921877,
+      "t30_n1": 8038.236978126918,
+      "t114_n2": 34756.674358246324,
+      "t31_n1": 7578.623771667484,
+      "t255_n3": 62593.025207519524,
+      "t24_n1": 5670.623779296878,
+      "t97_n1": 26334.308596173647,
+      "t574_n2": 175060.1654052734,
+      "t92_n1": 30675.96817016603,
+      "t85_n2": 28585.983276367195,
+      "t79_n1": 19305.471420288097,
+      "t401_n4": 108011.52038574216,
+      "t12_n1": 3134.464025497436,
+      "t18_n1": 5811.200141906735,
+      "t1796_n3": 496162.56713867147,
+      "t973_n3": 283740.3756294432,
+      "t248_n2": 65809.50164794923,
+      "t2040_n2": 623024.108886719,
+      "t48_n1": 11920.38440704346,
+      "t118_n2": 32661.502838134766,
+      "t76_n2": 19850.518030265786,
+      "t67_n1": 18957.31163024903,
+      "t68_n1": 21639.167785644535,
+      "t13_n1": 4863.9998435974085,
+      "t525_n1": 142200.83618164062,
+      "t5709_n2": 1630324.7070312498,
+      "t14_n1": 3691.519975662231,
+      "t661_n3": 182041.5954589845,
+      "t959_n4": 250989.27464314457,
+      "t28_n2": 6844.192028045658,
+      "t42_n2": 9413.599967956547,
+      "t2284_n3": 660957.2143554685,
+      "t23_n1": 5780.320167541506
+    }
+  }
+}

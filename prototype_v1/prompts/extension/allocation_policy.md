@@ -1,0 +1,5 @@
+Choose a useful portfolio of questions from the current search state. Examine what has actually been tried, what was measured, where evidence is missing, and which older mechanisms still have value. For each slot explain the concrete uncertainty or opportunity it should investigate and why that slot adds value to the others.
+
+Deepening a promising route, deriving a new route from semantics, transferring a local mechanism, diagnosing uncertainty, or revisiting a failure are examples, not an exhaustive role list. Avoid forcing a composition without compatible sources or treating an unexecuted proposal as failed. Consider remaining budget and the chance that a new route needs more than one iteration. Preserve the full workload objective and distinguish local benefits from measured whole-task improvement.
+
+When conditional experience is supplied, test its cue and limitations against this task, cite the entries actually used, and override unsuitable advice. Treat one-task outcomes as observations, not universal causal rules. Prefer concise, task-specific initial instructions that leave independent analysis to each Proposer.

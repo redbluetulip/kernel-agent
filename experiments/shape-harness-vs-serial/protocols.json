@@ -1,0 +1,184 @@
+[
+  {
+    "config_id": "2h-dsa_decode_fwd-serial-r1",
+    "task": "dsa_decode_fwd",
+    "model": "gpt-6-astra",
+    "effort": "medium",
+    "search": {
+      "workflow": "single_session",
+      "policy": "shape_softmax",
+      "capacity": 8,
+      "temperature": 0.25,
+      "epsilon": 0.1,
+      "seed": 1101
+    },
+    "max_active_seconds": 7200,
+    "validation_repetitions": 3,
+    "search_seeds": [
+      0,
+      1,
+      2
+    ],
+    "final_seeds": [
+      101,
+      102,
+      103
+    ]
+  },
+  {
+    "config_id": "2h-dsa_decode_fwd-shape-r1",
+    "task": "dsa_decode_fwd",
+    "model": "gpt-6-astra",
+    "effort": "medium",
+    "search": {
+      "workflow": "parent_search",
+      "policy": "shape_softmax",
+      "capacity": 8,
+      "temperature": 0.25,
+      "epsilon": 0.1,
+      "seed": 1101
+    },
+    "max_active_seconds": 7200,
+    "validation_repetitions": 3,
+    "search_seeds": [
+      0,
+      1,
+      2
+    ],
+    "final_seeds": [
+      101,
+      102,
+      103
+    ]
+  },
+  {
+    "config_id": "2h-gdn_fwd-serial-r1",
+    "task": "gdn_fwd",
+    "model": "gpt-6-astra",
+    "effort": "medium",
+    "search": {
+      "workflow": "single_session",
+      "policy": "shape_softmax",
+      "capacity": 8,
+      "temperature": 0.25,
+      "epsilon": 0.1,
+      "seed": 1101
+    },
+    "max_active_seconds": 7200,
+    "validation_repetitions": 3,
+    "search_seeds": [
+      0,
+      1,
+      2
+    ],
+    "final_seeds": [
+      101,
+      102,
+      103
+    ]
+  },
+  {
+    "config_id": "2h-gdn_fwd-shape-r1",
+    "task": "gdn_fwd",
+    "model": "gpt-6-astra",
+    "effort": "medium",
+    "search": {
+      "workflow": "parent_search",
+      "policy": "shape_softmax",
+      "capacity": 8,
+      "temperature": 0.25,
+      "epsilon": 0.1,
+      "seed": 1101
+    },
+    "max_active_seconds": 7200,
+    "validation_repetitions": 3,
+    "search_seeds": [
+      0,
+      1,
+      2
+    ],
+    "final_seeds": [
+      101,
+      102,
+      103
+    ]
+  },
+  {
+    "config_id": "6h-gdn_fwd-serial-r1",
+    "task": "gdn_fwd",
+    "model": "gpt-6-astra",
+    "effort": "medium",
+    "search": {
+      "workflow": "single_session",
+      "policy": "shape_softmax",
+      "capacity": 8,
+      "temperature": 0.25,
+      "epsilon": 0.1,
+      "seed": 1101
+    },
+    "max_active_seconds": 21600,
+    "validation_repetitions": 3,
+    "search_seeds": [
+      0,
+      1,
+      2
+    ],
+    "final_seeds": [
+      101,
+      102,
+      103
+    ]
+  },
+  {
+    "config_id": "6h-gdn_fwd-shape-r1",
+    "task": "gdn_fwd",
+    "model": "gpt-6-astra",
+    "effort": "medium",
+    "search": {
+      "workflow": "parent_search",
+      "policy": "shape_softmax",
+      "capacity": 8,
+      "temperature": 0.25,
+      "epsilon": 0.1,
+      "seed": 1101
+    },
+    "max_active_seconds": 21600,
+    "validation_repetitions": 3,
+    "search_seeds": [
+      0,
+      1,
+      2
+    ],
+    "final_seeds": [
+      101,
+      102,
+      103
+    ]
+  },
+  {
+    "config_id": "6h-gdn_fwd-aggregate-r1",
+    "task": "gdn_fwd",
+    "model": "gpt-6-astra",
+    "effort": "medium",
+    "search": {
+      "workflow": "parent_search",
+      "policy": "aggregate_best",
+      "capacity": 8,
+      "temperature": 0.25,
+      "epsilon": 0.1,
+      "seed": 1101
+    },
+    "max_active_seconds": 21600,
+    "validation_repetitions": 3,
+    "search_seeds": [
+      0,
+      1,
+      2
+    ],
+    "final_seeds": [
+      101,
+      102,
+      103
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "frozen_utc": "2026-11-05T10:26:41.006142+00:00",
+  "frozen_before_selection": true,
+  "counts": [
+    2,
+    8
+  ],
+  "seed": 110507,
+  "random_eight_shape_sets": 16000,
+  "discovery_min_D_gap": 0.1,
+  "discovery_min_C1_gap": 0.04879016416943205,
+  "max_mean_log_differences": [
+    0.4054651081081644,
+    0.4054651081081644,
+    0.4054651081081644,
+    0.4054651081081644,
+    0.22314355131420976
+  ],
+  "max_std_log_differences": [
+    0.6931471805599453,
+    0.6931471805599453,
+    0.6931471805599453,
+    0.6931471805599453,
+    0.4054651081081644
+  ],
+  "validation_min_D_gap": 0.08,
+  "validation_min_C1_gap": 0.02955880224154443,
+  "selection": "disjoint low/high within count; bounded log-feature mean/std differences; maximize D gap + C1 gap minus small matching penalty",
+  "fallback": "closest exploratory contrast, flagged not matched; never classify as a qualified design",
+  "features": [
+    "log total tokens",
+    "log num sequences",
+    "log sequence length",
+    "log baseline latency",
+    "log baseline/oracle headroom"
+  ],
+  "timing_revision": "same matching/contrast thresholds; new warmed matrix"
+}

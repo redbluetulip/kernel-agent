@@ -1,0 +1,156 @@
+run_id,campaign,tier,task,harness,model,effort,hardware,status,stop,measurements,eligible_search_scores,active_s,queue_s
+JG/luna--gdn_fwd-single-t30_n1-rep1,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-luna,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,2,1,52.87724423408508,1.302187204360962
+JG/luna--gdn_fwd-multi-all3-rep1,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-luna,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,6,3,99.98553037643433,0.0005662441253662109
+JG/luna--gdn_fwd-single-t5709_n2-rep1,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-luna,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,4,2,53.40469574928284,4.879892110824585
+JG/luna--gdn_fwd-single-t8192_n20-rep1,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-luna,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,9,8,133.1792709827423,11.426794052124023
+JG/luna--dsa_decode_fwd-single-t2_topk2048-rep1,local-justgoal-fixed-eval-20261103,formal,dsa_decode_fwd,JustGoal/Codex,gpt-6-luna,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,6,4,57.83491373062134,7.7006916999816895
+JG/luna--gdn_fwd-multi-all3-rep2,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-luna,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,2,1,42.47978901863098,1.0716862678527832
+JG/luna--gdn_fwd-single-t30_n1-rep2,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-luna,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,3,2,60.267723083496094,0.00024127960205078125
+JG/luna--gdn_fwd-single-t5709_n2-rep2,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-luna,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,6,3,61.68764114379883,7.390400409698486
+JG/luna--gdn_fwd-single-t8192_n20-rep2,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-luna,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,6,5,112.04393887519836,15.275892496109009
+JG/luna--dsa_decode_fwd-single-t2_topk2048-rep2,local-justgoal-fixed-eval-20261103,formal,dsa_decode_fwd,JustGoal/Codex,gpt-6-luna,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,6,4,97.09257483482361,7.048287391662598
+JG/luna--gdn_fwd-single-t30_n1-rep3,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-luna,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,3,1,39.23838257789612,0.00023317337036132812
+JG/luna--gdn_fwd-multi-all3-rep3,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-luna,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,7,3,93.77159762382507,3.9361412525177
+JG/luna--gdn_fwd-single-t5709_n2-rep3,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-luna,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,4,3,78.58288884162903,1.182701587677002
+JG/luna--gdn_fwd-single-t8192_n20-rep3,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-luna,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,7,3,106.15008878707886,0.2107551097869873
+JG/luna--dsa_decode_fwd-single-t2_topk2048-rep3,local-justgoal-fixed-eval-20261103,formal,dsa_decode_fwd,JustGoal/Codex,gpt-6-luna,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,5,3,69.75995421409607,5.4267051219940186
+JG/astra--gdn_fwd-single-t30_n1-rep1,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,3,1,46.426650047302246,0.00024771690368652344
+JG/astra--gdn_fwd-multi-all3-rep1,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,17,10,532.3775346279144,22.04497480392456
+JG/astra--gdn_fwd-single-t5709_n2-rep1,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,17,11,397.177609205246,21.72624969482422
+JG/astra--gdn_fwd-single-t8192_n20-rep1,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,12,7,349.67486119270325,3.984661817550659
+JG/astra--dsa_decode_fwd-single-t2_topk2048-rep1,local-justgoal-fixed-eval-20261103,formal,dsa_decode_fwd,JustGoal/Codex,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,25,17,436.61232471466064,10.573989391326904
+JG/astra--gdn_fwd-multi-all3-rep2,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,21,13,575.1008670330048,4.910825729370117
+JG/astra--gdn_fwd-single-t30_n1-rep2,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,3,1,37.579731702804565,8.093220949172974
+JG/astra--gdn_fwd-single-t5709_n2-rep2,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,14,7,272.62690138816833,11.261478185653687
+JG/astra--gdn_fwd-single-t8192_n20-rep2,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,15,10,376.66230726242065,1.0632355213165283
+JG/astra--dsa_decode_fwd-single-t2_topk2048-rep2,local-justgoal-fixed-eval-20261103,formal,dsa_decode_fwd,JustGoal/Codex,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,14,9,237.26088500022888,10.835109233856201
+JG/astra--gdn_fwd-single-t30_n1-rep3,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,2,1,34.67738461494446,0.7407121658325195
+JG/astra--gdn_fwd-multi-all3-rep3,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,14,8,319.1417133808136,16.5599308013916
+JG/astra--gdn_fwd-single-t5709_n2-rep3,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,21,15,453.1508355140686,8.845219612121582
+JG/astra--gdn_fwd-single-t8192_n20-rep3,local-justgoal-fixed-eval-20261103,formal,gdn_fwd,JustGoal/Codex,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,27,17,1048.9179961681366,2.5983030796051025
+JG/astra--dsa_decode_fwd-single-t2_topk2048-rep3,local-justgoal-fixed-eval-20261103,formal,dsa_decode_fwd,JustGoal/Codex,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,正式session,agent_final,11,7,187.5730254650116,2.341370105743408
+INFO/dsa_decode_fwd-t2_topk2048-r1-feedback_only,local-kernel-information-astra-medium-20261104,formal,dsa_decode_fwd,feedback_only,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,active_time_cap,active_time_cap,127,112,,
+INFO/dsa_decode_fwd-t2_topk2048-r1-raw_metrics,local-kernel-information-astra-medium-20261104,formal,dsa_decode_fwd,raw_metrics,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,partial_or_empty,,57,47,,
+INFO/gdn_fwd-t5709_n2-r1-feedback_only,local-kernel-information-astra-medium-20261104,formal,gdn_fwd,feedback_only,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,active_time_cap,active_time_cap,136,118,,
+INFO/gdn_fwd-t5709_n2-r1-grouped_metrics,local-kernel-information-astra-medium-20261104,formal,gdn_fwd,grouped_metrics,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,active_time_cap,active_time_cap,146,134,,
+INFO/gdn_fwd-t5709_n2-r1-raw_metrics,local-kernel-information-astra-medium-20261104,formal,gdn_fwd,raw_metrics,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,active_time_cap,active_time_cap,142,120,,
+INFO/gdn_fwd-t8192_n20-r1-feedback_only,local-kernel-information-astra-medium-20261104,formal,gdn_fwd,feedback_only,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,active_time_cap,active_time_cap,129,112,,
+INFO/gdn_fwd-t8192_n20-r1-grouped_metrics,local-kernel-information-astra-medium-20261104,formal,gdn_fwd,grouped_metrics,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,active_time_cap,active_time_cap,139,119,,
+INFO/gdn_fwd-t8192_n20-r1-raw_metrics,local-kernel-information-astra-medium-20261104,formal,gdn_fwd,raw_metrics,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,active_time_cap,active_time_cap,103,89,,
+INFO/dsa_decode_fwd-t2_topk2048-r1-raw_ncu,local-kernel-information-astra-medium-20261104-raw-ncu,formal,dsa_decode_fwd,raw_ncu,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,partial_or_empty,,111,101,,
+INFO/gdn_fwd-t5709_n2-r1-raw_ncu,local-kernel-information-astra-medium-20261104-raw-ncu,formal,gdn_fwd,raw_ncu,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,active_time_cap,active_time_cap,115,100,,
+INFO/gdn_fwd-t8192_n20-r1-raw_ncu,local-kernel-information-astra-medium-20261104-raw-ncu,formal,gdn_fwd,raw_ncu,gpt-6-astra,medium,NVIDIA GeForce RTX 4060 Laptop GPU,active_time_cap,active_time_cap,134,113,,
+A800/batch1--fused_add_rms_norm--atrex_fast,luna-medium-20261021,formal,fused_add_rms_norm,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800/batch1--fused_add_rms_norm--simple_loop,luna-medium-20261021,formal,fused_add_rms_norm,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800/batch1--layer_norm--atrex_fast,luna-medium-20261021,formal,layer_norm,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800/batch1--layer_norm--simple_loop,luna-medium-20261021,formal,layer_norm,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800/batch1--rms_norm--atrex_fast,luna-medium-20261021,formal,rms_norm,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800/batch1--rms_norm--simple_loop,luna-medium-20261021,formal,rms_norm,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800/batch2--linear_sigmoid_mul--atrex_fast,luna-medium-20261021,formal,linear_sigmoid_mul,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800/batch2--linear_sigmoid_mul--simple_loop,luna-medium-20261021,formal,linear_sigmoid_mul,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800/batch2--moe_topk_gating_softmax--atrex_fast,luna-medium-20261021,formal,moe_topk_gating_softmax,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,3,2,,
+A800/batch2--moe_topk_gating_softmax--simple_loop,luna-medium-20261021,formal,moe_topk_gating_softmax,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,0,,
+A800/batch2--paged_attention_decode--atrex_fast,luna-medium-20261021,formal,paged_attention_decode,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800/batch2--paged_attention_decode--simple_loop,luna-medium-20261021,formal,paged_attention_decode,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800-retry/atrex_fast/attention_forward,luna-medium-remaining-20261022-retry1,formal,attention_forward,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800-retry/atrex_fast/block_scaled_mm,luna-medium-remaining-20261022-retry1,formal,block_scaled_mm,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,3,0,,
+A800-retry/atrex_fast/causal_conv1d,luna-medium-remaining-20261022-retry1,formal,causal_conv1d,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,0,0,,
+A800-retry/atrex_fast/chunk_delta_rule_output,luna-medium-remaining-20261022-retry1,formal,chunk_delta_rule_output,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800-retry/atrex_fast/chunk_gated_delta_rule_state,luna-medium-remaining-20261022-retry1,formal,chunk_gated_delta_rule_state,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800-retry/atrex_fast/fp8_blockscale_fused_moe,luna-medium-remaining-20261022-retry1,formal,fp8_blockscale_fused_moe,atrex_fast,,,A800 (task packaging),blocked_v0,,0,0,,
+A800-retry/atrex_fast/fp8_dynamic_per_token_quant,luna-medium-remaining-20261022-retry1,formal,fp8_dynamic_per_token_quant,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,0,0,,
+A800-retry/atrex_fast/fused_moe,luna-medium-remaining-20261022-retry1,formal,fused_moe,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,0,0,,
+A800-retry/atrex_fast/fused_qk_rmsnorm,luna-medium-remaining-20261022-retry1,formal,fused_qk_rmsnorm,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,0,0,,
+A800-retry/atrex_fast/fused_qkv_rope,luna-medium-remaining-20261022-retry1,formal,fused_qkv_rope,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,0,0,,
+A800-retry/atrex_fast/fused_rmsnorm_quant,luna-medium-remaining-20261022-retry1,formal,fused_rmsnorm_quant,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,3,0,,
+A800-retry/atrex_fast/gated_delta_rule_update,luna-medium-remaining-20261022-retry1,formal,gated_delta_rule_update,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,0,0,,
+A800-retry/atrex_fast/gated_rms_norm,luna-medium-remaining-20261022-retry1,formal,gated_rms_norm,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800-retry/atrex_fast/l2_norm,luna-medium-remaining-20261022-retry1,formal,l2_norm,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800-retry/atrex_fast/mla_decode_attention,luna-medium-remaining-20261022-retry1,formal,mla_decode_attention,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,0,0,,
+A800-retry/atrex_fast/moe_align_block_size,luna-medium-remaining-20261022-retry1,formal,moe_align_block_size,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,3,2,,
+A800-retry/atrex_fast/moe_count_and_sort,luna-medium-remaining-20261022-retry1,formal,moe_count_and_sort,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,3,2,,
+A800-retry/atrex_fast/moe_sum_reduce,luna-medium-remaining-20261022-retry1,formal,moe_sum_reduce,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,0,0,,
+A800-retry/atrex_fast/mrope,luna-medium-remaining-20261022-retry1,formal,mrope,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800-retry/atrex_fast/per_token_group_quant_fp8,luna-medium-remaining-20261022-retry1,formal,per_token_group_quant_fp8,atrex_fast,,,A800 (task packaging),blocked_v0,,0,0,,
+A800-retry/atrex_fast/reshape_and_cache,luna-medium-remaining-20261022-retry1,formal,reshape_and_cache,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800-retry/atrex_fast/silu_and_mul,luna-medium-remaining-20261022-retry1,formal,silu_and_mul,atrex_fast,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800-retry/atrex_fast/topk_filter,luna-medium-remaining-20261022-retry1,formal,topk_filter,atrex_fast,,,A800 (task packaging),blocked_v0,,0,0,,
+A800-retry/atrex_fast/unified_attention,luna-medium-remaining-20261022-retry1,formal,unified_attention,atrex_fast,,,A800 (task packaging),blocked_v0,,0,0,,
+A800-retry/simple_loop/attention_forward,luna-medium-remaining-20261022-retry1,formal,attention_forward,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800-retry/simple_loop/block_scaled_mm,luna-medium-remaining-20261022-retry1,formal,block_scaled_mm,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,0,,
+A800-retry/simple_loop/causal_conv1d,luna-medium-remaining-20261022-retry1,formal,causal_conv1d,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,2,,
+A800-retry/simple_loop/chunk_delta_rule_output,luna-medium-remaining-20261022-retry1,formal,chunk_delta_rule_output,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,0,,
+A800-retry/simple_loop/chunk_gated_delta_rule_state,luna-medium-remaining-20261022-retry1,formal,chunk_gated_delta_rule_state,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,2,,
+A800-retry/simple_loop/fp8_blockscale_fused_moe,luna-medium-remaining-20261022-retry1,formal,fp8_blockscale_fused_moe,simple_loop,,,A800 (task packaging),blocked_v0,,0,0,,
+A800-retry/simple_loop/fp8_dynamic_per_token_quant,luna-medium-remaining-20261022-retry1,formal,fp8_dynamic_per_token_quant,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,0,,
+A800-retry/simple_loop/fused_moe,luna-medium-remaining-20261022-retry1,formal,fused_moe,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800-retry/simple_loop/fused_qk_rmsnorm,luna-medium-remaining-20261022-retry1,formal,fused_qk_rmsnorm,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800-retry/simple_loop/fused_qkv_rope,luna-medium-remaining-20261022-retry1,formal,fused_qkv_rope,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,2,,
+A800-retry/simple_loop/fused_rmsnorm_quant,luna-medium-remaining-20261022-retry1,formal,fused_rmsnorm_quant,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,1,,
+A800-retry/simple_loop/gated_delta_rule_update,luna-medium-remaining-20261022-retry1,formal,gated_delta_rule_update,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800-retry/simple_loop/gated_rms_norm,luna-medium-remaining-20261022-retry1,formal,gated_rms_norm,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800-retry/simple_loop/l2_norm,luna-medium-remaining-20261022-retry1,formal,l2_norm,simple_loop,gpt-6-luna,medium,A800 (task packaging),incomplete,,2,2,,
+A800-retry/simple_loop/mla_decode_attention,luna-medium-remaining-20261022-retry1,formal,mla_decode_attention,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800-retry/simple_loop/moe_align_block_size,luna-medium-remaining-20261022-retry1,formal,moe_align_block_size,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,1,,
+A800-retry/simple_loop/moe_count_and_sort,luna-medium-remaining-20261022-retry1,formal,moe_count_and_sort,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,2,,
+A800-retry/simple_loop/moe_sum_reduce,luna-medium-remaining-20261022-retry1,formal,moe_sum_reduce,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800-retry/simple_loop/mrope,luna-medium-remaining-20261022-retry1,formal,mrope,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800-retry/simple_loop/per_token_group_quant_fp8,luna-medium-remaining-20261022-retry1,formal,per_token_group_quant_fp8,simple_loop,,,A800 (task packaging),blocked_v0,,0,0,,
+A800-retry/simple_loop/reshape_and_cache,luna-medium-remaining-20261022-retry1,formal,reshape_and_cache,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,3,,
+A800-retry/simple_loop/silu_and_mul,luna-medium-remaining-20261022-retry1,formal,silu_and_mul,simple_loop,gpt-6-luna,medium,A800 (task packaging),completed,,3,2,,
+A800-retry/simple_loop/topk_filter,luna-medium-remaining-20261022-retry1,formal,topk_filter,simple_loop,,,A800 (task packaging),blocked_v0,,0,0,,
+A800-retry/simple_loop/unified_attention,luna-medium-remaining-20261022-retry1,formal,unified_attention,simple_loop,,,A800 (task packaging),blocked_v0,,0,0,,
+AT/local-episode-trials-20261028/fused_add_rms_norm/rep1,local-episode-trials-20261028,formal,fused_add_rms_norm,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,14,5,,
+AT/local-episode-trials-20261028/fused_add_rms_norm/rep2,local-episode-trials-20261028,formal,fused_add_rms_norm,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,5,1,,
+AT/local-episode-trials-20261028/fused_add_rms_norm/rep3,local-episode-trials-20261028,formal,fused_add_rms_norm,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,11,6,,
+AT/local-episode-trials-20261028/linear_sigmoid_mul/rep1,local-episode-trials-20261028,formal,linear_sigmoid_mul,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,6,2,,
+AT/local-episode-trials-20261028/linear_sigmoid_mul/rep2,local-episode-trials-20261028,formal,linear_sigmoid_mul,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,5,1,,
+AT/local-episode-trials-20261028/linear_sigmoid_mul/rep3,local-episode-trials-20261028,formal,linear_sigmoid_mul,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,5,1,,
+AT/local-episode-trials-20261028/silu_and_mul/rep1,local-episode-trials-20261028,formal,silu_and_mul,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,8,4,,
+AT/local-episode-trials-20261028/silu_and_mul/rep2,local-episode-trials-20261028,formal,silu_and_mul,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,6,2,,
+AT/local-episode-trials-20261028/silu_and_mul/rep3,local-episode-trials-20261028,formal,silu_and_mul,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,5,3,,
+AT/local-episode-trials-remaining-20261029/block_scaled_mm/rep1,local-episode-trials-remaining-20261029,formal,block_scaled_mm,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),partial_or_empty,,0,0,,
+AT/local-episode-trials-remaining-20261029/fp8_dynamic_per_token_quant/rep1,local-episode-trials-remaining-20261029,formal,fp8_dynamic_per_token_quant,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,3,3,,
+AT/local-episode-trials-remaining-20261029/fp8_dynamic_per_token_quant/rep2,local-episode-trials-remaining-20261029,formal,fp8_dynamic_per_token_quant,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,4,2,,
+AT/local-episode-trials-remaining-20261029/fp8_dynamic_per_token_quant/rep3,local-episode-trials-remaining-20261029,formal,fp8_dynamic_per_token_quant,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,2,2,,
+AT/local-episode-trials-remaining-20261029/fused_qk_rmsnorm/rep1,local-episode-trials-remaining-20261029,formal,fused_qk_rmsnorm,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,4,1,,
+AT/local-episode-trials-remaining-20261029/fused_qk_rmsnorm/rep2,local-episode-trials-remaining-20261029,formal,fused_qk_rmsnorm,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,6,0,,
+AT/local-episode-trials-remaining-20261029/fused_qk_rmsnorm/rep3,local-episode-trials-remaining-20261029,formal,fused_qk_rmsnorm,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,4,1,,
+AT/local-episode-trials-remaining-20261029/fused_qkv_rope/rep1,local-episode-trials-remaining-20261029,formal,fused_qkv_rope,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,4,1,,
+AT/local-episode-trials-remaining-20261029/fused_qkv_rope/rep2,local-episode-trials-remaining-20261029,formal,fused_qkv_rope,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,6,2,,
+AT/local-episode-trials-remaining-20261029/fused_qkv_rope/rep3,local-episode-trials-remaining-20261029,formal,fused_qkv_rope,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,5,2,,
+AT/local-episode-trials-remaining-20261029/gated_rms_norm/rep1,local-episode-trials-remaining-20261029,formal,gated_rms_norm,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,4,1,,
+AT/local-episode-trials-remaining-20261029/gated_rms_norm/rep2,local-episode-trials-remaining-20261029,formal,gated_rms_norm,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,4,1,,
+AT/local-episode-trials-remaining-20261029/gated_rms_norm/rep3,local-episode-trials-remaining-20261029,formal,gated_rms_norm,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,4,2,,
+AT/local-episode-trials-remaining-20261029/l2_norm/rep1,local-episode-trials-remaining-20261029,formal,l2_norm,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,3,3,,
+AT/local-episode-trials-remaining-20261029/l2_norm/rep2,local-episode-trials-remaining-20261029,formal,l2_norm,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),blocked_or_failed,,14,9,,
+AT/local-episode-trials-remaining-20261029/l2_norm/rep3,local-episode-trials-remaining-20261029,formal,l2_norm,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,8,3,,
+AT/local-episode-trials-remaining-20261029/moe_sum_reduce/rep1,local-episode-trials-remaining-20261029,formal,moe_sum_reduce,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,8,5,,
+AT/local-episode-trials-remaining-20261029/moe_sum_reduce/rep2,local-episode-trials-remaining-20261029,formal,moe_sum_reduce,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,5,2,,
+AT/local-episode-trials-remaining-20261029/moe_sum_reduce/rep3,local-episode-trials-remaining-20261029,formal,moe_sum_reduce,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,5,2,,
+AT/local-episode-trials-remaining-20261029/reshape_and_cache/rep1,local-episode-trials-remaining-20261029,formal,reshape_and_cache,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,3,3,,
+AT/local-episode-trials-remaining-20261029/reshape_and_cache/rep2,local-episode-trials-remaining-20261029,formal,reshape_and_cache,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,7,3,,
+AT/local-episode-trials-remaining-20261029/reshape_and_cache/rep3,local-episode-trials-remaining-20261029,formal,reshape_and_cache,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,8,4,,
+AT/local-episode-trials-remaining-20261029/rms_norm/rep1,local-episode-trials-remaining-20261029,formal,rms_norm,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,5,1,,
+AT/local-episode-trials-remaining-20261029/rms_norm/rep2,local-episode-trials-remaining-20261029,formal,rms_norm,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,5,1,,
+AT/local-episode-trials-remaining-20261029/rms_norm/rep3,local-episode-trials-remaining-20261029,formal,rms_norm,Atrex full episode,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),completed,,5,1,,
+FUSED/atrex_full,local-full-fused-luna-medium-20261022,formal,fused_add_rms_norm,atrex_full,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),archived_snapshot,,10,0,,
+FUSED/simple_loop,local-full-fused-luna-medium-20261022,formal,fused_add_rms_norm,simple_loop,gpt-6-luna,medium,RTX 4060 Laptop (task packaging),archived_snapshot,,30,30,,
+KDA/dsa_decode_fwd/r1,open-kernel-agents-20261206,formal,dsa_decode_fwd,KDA,gpt-6-astra,medium,RTX 4060 Laptop (campaign configuration),driver_failed,driver_failed,65,56,7171.269789227001,390.62266731800014
+KDA/gdn_fwd/r1,open-kernel-agents-20261206,formal,gdn_fwd,KDA,gpt-6-astra,medium,RTX 4060 Laptop (campaign configuration),driver_failed,driver_failed,47,27,3714.096227189999,1050.2805325950012
+KDA/moe_fp8_fwd/r1,open-kernel-agents-20261206,formal,moe_fp8_fwd,KDA,gpt-6-astra,medium,RTX 4060 Laptop (campaign configuration),driver_failed,driver_failed,2,0,379.29383860600046,84.22498748099952
+Atrex-Dec/dsa_decode_fwd/r1,open-kernel-agents-20261206,formal,dsa_decode_fwd,Atrex-Dec,gpt-6-astra,medium,RTX 4060 Laptop (campaign configuration),failed,,3,1,,
+Atrex-Dec/gdn_fwd/r1,open-kernel-agents-20261206,formal,gdn_fwd,Atrex-Dec,gpt-6-astra,medium,RTX 4060 Laptop (campaign configuration),failed,,10,1,,
+Atrex-Dec/moe_fp8_fwd/r1,open-kernel-agents-20261206,formal,moe_fp8_fwd,Atrex-Dec,gpt-6-astra,medium,RTX 4060 Laptop (campaign configuration),failed,,57,0,,
+K-Search/dsa_decode_fwd/deepseek-r1,open-kernel-agents-20261206,formal,dsa_decode_fwd,K-Search,deepseek-flash,high,RTX 4060 Laptop (campaign configuration),stopped,stopped,0,0,32.20799596399999,0.0
+K-Search/dsa_decode_fwd/deepseek-v41-flash-high-20261208,open-kernel-agents-20261206,formal,dsa_decode_fwd,K-Search,deepseek-flash,high,RTX 4060 Laptop (campaign configuration),search_error,execution_error,2,0,470.08185965599984,447.6252353600001
+K-Search/dsa_decode_fwd/deepseek-v41-flash-high-unset-max,open-kernel-agents-20261206,formal,dsa_decode_fwd,K-Search,deepseek-flash,high,RTX 4060 Laptop (campaign configuration),running,,26,10,5462.953348371002,700.7875440569975
+K-Search/gdn_fwd/deepseek-r1,open-kernel-agents-20261206,formal,gdn_fwd,K-Search,deepseek-flash,high,RTX 4060 Laptop (campaign configuration),stopped,stopped,0,0,29.753189770999995,0.0
+K-Search/gdn_fwd/deepseek-v41-flash-high-20261208,open-kernel-agents-20261206,formal,gdn_fwd,K-Search,deepseek-flash,high,RTX 4060 Laptop (campaign configuration),search_error,execution_error,2,0,922.7677603689999,0.00018993800009070583
+K-Search/gdn_fwd/deepseek-v41-flash-high-unset-max,open-kernel-agents-20261206,formal,gdn_fwd,K-Search,deepseek-flash,high,RTX 4060 Laptop (campaign configuration),running,,20,0,5685.473703592998,475.598681262001
+K-Search/moe_fp8_fwd/deepseek-r1,open-kernel-agents-20261206,formal,moe_fp8_fwd,K-Search,deepseek-flash,high,RTX 4060 Laptop (campaign configuration),stopped,stopped,0,0,32.483994485999986,0.0
+K-Search/moe_fp8_fwd/deepseek-v41-flash-high-20261208,open-kernel-agents-20261206,formal,moe_fp8_fwd,K-Search,deepseek-flash,high,RTX 4060 Laptop (campaign configuration),search_error,execution_error,0,0,182.488508547,0.0
+K-Search/moe_fp8_fwd/deepseek-v41-flash-high-unset-max,open-kernel-agents-20261206,formal,moe_fp8_fwd,K-Search,deepseek-flash,high,RTX 4060 Laptop (campaign configuration),search_error,execution_error,4,0,1543.637363418,88.49362415700023
+E1/task_a-atrex_full-r1,local-e1-atrex-vs-codex-astra-medium-20261105,formal,task_a,atrex_full,gpt-6-astra,medium,RTX 4060 Laptop (campaign configuration),paused_snapshot,,16,15,3726.9553157599985,188.73915560500245
+E1/task_a-generic-r1,local-e1-atrex-vs-codex-astra-medium-20261105,formal,task_a,generic,gpt-6-astra,medium,RTX 4060 Laptop (campaign configuration),paused_snapshot,,41,37,3451.156399622998,464.52316732000145
+E1/task_b-generic-r1,local-e1-atrex-vs-codex-astra-medium-20261105,formal,task_b,generic,gpt-6-astra,medium,RTX 4060 Laptop (campaign configuration),paused_snapshot,,36,31,3361.2490438930054,554.4266713309953
