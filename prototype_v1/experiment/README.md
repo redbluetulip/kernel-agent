@@ -1,5 +1,9 @@
 # Prototype 实验
 
+[跨任务批次驱动](cross-task-allocation/run.py) · [开发任务对照](cross-task-allocation/development_comparisons.py) · [报告生成](cross-task-allocation/report.py) · [TopK 驱动](ada-topk/run.py) · [Paged GQA 驱动](ada-paged/run.py)
+
+这些脚本记录原有真机工作流，依赖未分发的启动器、冻结输入与 GPU 环境。公开版的离线演示见 [Prototype README](../README.md)，其他批次见[脚本索引](../../experiments/SCRIPTS.md)。
+
 ## 并行搜索与经验演化
 
 [冻结设置摘录](cross-task-allocation/protocol.json) · [V1 条件化经验](cross-task-allocation/experience.json) · [V2 分配策略](cross-task-allocation/analysis/v2-allocation-policy.md) · [完整分数与状态](../../analysis/runs.csv)

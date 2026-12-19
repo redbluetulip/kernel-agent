@@ -1,0 +1,15 @@
+{
+  "name": "gdn_prefill_qk4_v8_d128_k_last",
+  "fixed_axes": {
+    "total_seq_len": 5709,
+    "num_seqs": 2,
+    "len_cu_seqlens": 3
+  },
+  "shape_set": {
+    "t5709_n2": {
+      "total_seq_len": 5709,
+      "num_seqs": 2,
+      "len_cu_seqlens": 3
+    }
+  }
+}

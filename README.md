@@ -150,6 +150,8 @@ Guide 需要知道 Worker 已公开的计划、已发出的评测、当前候选
 
 这些工作留下了候选归档、评测接口与预算管理工具。研究关注点逐渐从“下一步选哪份源码”转向“怎样帮助 Agent 判断下一步值得验证什么”。
 
+沿着代码看这段演进，可以从 [Episode 运行框架](experiments/early-baselines/episode-trials/run_study.py)和[信息反馈控制器](experiments/kernel-information-feedback/controller.py)开始，再看 [Harness 与串行对照](experiments/shape-harness-vs-serial/run_gdn_cached.py)如何组织搜索，最后看 [GDN 0019](experiments/gdn-0019-guidance/campaign.py)如何在同一检查点引入两种指导。[脚本索引](experiments/SCRIPTS.md)列出了各批次的驱动、评测、分析和离线测试入口。
+
 [早期基线](experiments/early-baselines/a800.json) · [反馈试点](experiments/kernel-information-feedback/pilot.csv) · [冲突任务构造](experiments/e1-shape-conflict/README.md) · [Shape 数量研究](research/shape-count.md) · [候选检索回放](research/retrieval.md)
 
 ## 本地运行
@@ -167,7 +169,7 @@ python -X utf8 analysis/recompute.py
 | 目录 | 阅读入口 |
 |---|---|
 | [prototype_v1](prototype_v1/README.md) | 当前系统、角色 Prompt、设计文档、CPU 示例 |
-| [experiments](experiments/README.md) | 历史批次、实验协议、结果与失败记录 |
+| [experiments](experiments/README.md) | [自研框架与脚本](experiments/SCRIPTS.md)、实验协议、结果与失败记录 |
 | [analysis](analysis/README.md) | 逐提交分类、运行 ID、公开基线与复算代码 |
 | [research](research/README.md) | 轨迹研究、候选检索、知识提取与 Guidance 提案 |
 | [experiment-tools](experiment-tools/README.md) | 早期原型、Shape Harness、调度逻辑与测试 |

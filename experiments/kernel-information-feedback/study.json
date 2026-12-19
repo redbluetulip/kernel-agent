@@ -1,0 +1,370 @@
+{
+  "model": "gpt-6-astra",
+  "effort": "medium",
+  "arms": [
+    "feedback_only",
+    "raw_metrics",
+    "grouped_metrics"
+  ],
+  "jobs": [
+    {
+      "id": "gdn_fwd-t8192_n20-r1-raw_metrics",
+      "task": "gdn_fwd",
+      "shape": "t8192_n20",
+      "repeat": 1,
+      "arm": "raw_metrics",
+      "block": "t8192_n20-r1",
+      "order": 0,
+      "task_spec": "inputs/gdn_fwd-t8192_n20.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "gdn_fwd-t8192_n20-r1-grouped_metrics",
+      "task": "gdn_fwd",
+      "shape": "t8192_n20",
+      "repeat": 1,
+      "arm": "grouped_metrics",
+      "block": "t8192_n20-r1",
+      "order": 1,
+      "task_spec": "inputs/gdn_fwd-t8192_n20.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "gdn_fwd-t8192_n20-r1-feedback_only",
+      "task": "gdn_fwd",
+      "shape": "t8192_n20",
+      "repeat": 1,
+      "arm": "feedback_only",
+      "block": "t8192_n20-r1",
+      "order": 2,
+      "task_spec": "inputs/gdn_fwd-t8192_n20.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "gdn_fwd-t5709_n2-r1-grouped_metrics",
+      "task": "gdn_fwd",
+      "shape": "t5709_n2",
+      "repeat": 1,
+      "arm": "grouped_metrics",
+      "block": "t5709_n2-r1",
+      "order": 3,
+      "task_spec": "inputs/gdn_fwd-t5709_n2.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "gdn_fwd-t5709_n2-r1-feedback_only",
+      "task": "gdn_fwd",
+      "shape": "t5709_n2",
+      "repeat": 1,
+      "arm": "feedback_only",
+      "block": "t5709_n2-r1",
+      "order": 4,
+      "task_spec": "inputs/gdn_fwd-t5709_n2.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "gdn_fwd-t5709_n2-r1-raw_metrics",
+      "task": "gdn_fwd",
+      "shape": "t5709_n2",
+      "repeat": 1,
+      "arm": "raw_metrics",
+      "block": "t5709_n2-r1",
+      "order": 5,
+      "task_spec": "inputs/gdn_fwd-t5709_n2.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "dsa_decode_fwd-t2_topk2048-r1-feedback_only",
+      "task": "dsa_decode_fwd",
+      "shape": "t2_topk2048",
+      "repeat": 1,
+      "arm": "feedback_only",
+      "block": "t2_topk2048-r1",
+      "order": 6,
+      "task_spec": "inputs/dsa_decode_fwd-t2_topk2048.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "dsa_decode_fwd-t2_topk2048-r1-raw_metrics",
+      "task": "dsa_decode_fwd",
+      "shape": "t2_topk2048",
+      "repeat": 1,
+      "arm": "raw_metrics",
+      "block": "t2_topk2048-r1",
+      "order": 7,
+      "task_spec": "inputs/dsa_decode_fwd-t2_topk2048.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "dsa_decode_fwd-t2_topk2048-r1-grouped_metrics",
+      "task": "dsa_decode_fwd",
+      "shape": "t2_topk2048",
+      "repeat": 1,
+      "arm": "grouped_metrics",
+      "block": "t2_topk2048-r1",
+      "order": 8,
+      "task_spec": "inputs/dsa_decode_fwd-t2_topk2048.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "gdn_fwd-t5709_n2-r2-feedback_only",
+      "task": "gdn_fwd",
+      "shape": "t5709_n2",
+      "repeat": 2,
+      "arm": "feedback_only",
+      "block": "t5709_n2-r2",
+      "order": 9,
+      "task_spec": "inputs/gdn_fwd-t5709_n2.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "gdn_fwd-t5709_n2-r2-raw_metrics",
+      "task": "gdn_fwd",
+      "shape": "t5709_n2",
+      "repeat": 2,
+      "arm": "raw_metrics",
+      "block": "t5709_n2-r2",
+      "order": 10,
+      "task_spec": "inputs/gdn_fwd-t5709_n2.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "gdn_fwd-t5709_n2-r2-grouped_metrics",
+      "task": "gdn_fwd",
+      "shape": "t5709_n2",
+      "repeat": 2,
+      "arm": "grouped_metrics",
+      "block": "t5709_n2-r2",
+      "order": 11,
+      "task_spec": "inputs/gdn_fwd-t5709_n2.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "dsa_decode_fwd-t2_topk2048-r2-raw_metrics",
+      "task": "dsa_decode_fwd",
+      "shape": "t2_topk2048",
+      "repeat": 2,
+      "arm": "raw_metrics",
+      "block": "t2_topk2048-r2",
+      "order": 12,
+      "task_spec": "inputs/dsa_decode_fwd-t2_topk2048.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "dsa_decode_fwd-t2_topk2048-r2-grouped_metrics",
+      "task": "dsa_decode_fwd",
+      "shape": "t2_topk2048",
+      "repeat": 2,
+      "arm": "grouped_metrics",
+      "block": "t2_topk2048-r2",
+      "order": 13,
+      "task_spec": "inputs/dsa_decode_fwd-t2_topk2048.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "dsa_decode_fwd-t2_topk2048-r2-feedback_only",
+      "task": "dsa_decode_fwd",
+      "shape": "t2_topk2048",
+      "repeat": 2,
+      "arm": "feedback_only",
+      "block": "t2_topk2048-r2",
+      "order": 14,
+      "task_spec": "inputs/dsa_decode_fwd-t2_topk2048.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "gdn_fwd-t8192_n20-r2-grouped_metrics",
+      "task": "gdn_fwd",
+      "shape": "t8192_n20",
+      "repeat": 2,
+      "arm": "grouped_metrics",
+      "block": "t8192_n20-r2",
+      "order": 15,
+      "task_spec": "inputs/gdn_fwd-t8192_n20.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "gdn_fwd-t8192_n20-r2-feedback_only",
+      "task": "gdn_fwd",
+      "shape": "t8192_n20",
+      "repeat": 2,
+      "arm": "feedback_only",
+      "block": "t8192_n20-r2",
+      "order": 16,
+      "task_spec": "inputs/gdn_fwd-t8192_n20.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "gdn_fwd-t8192_n20-r2-raw_metrics",
+      "task": "gdn_fwd",
+      "shape": "t8192_n20",
+      "repeat": 2,
+      "arm": "raw_metrics",
+      "block": "t8192_n20-r2",
+      "order": 17,
+      "task_spec": "inputs/gdn_fwd-t8192_n20.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "dsa_decode_fwd-t2_topk2048-r3-grouped_metrics",
+      "task": "dsa_decode_fwd",
+      "shape": "t2_topk2048",
+      "repeat": 3,
+      "arm": "grouped_metrics",
+      "block": "t2_topk2048-r3",
+      "order": 18,
+      "task_spec": "inputs/dsa_decode_fwd-t2_topk2048.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "dsa_decode_fwd-t2_topk2048-r3-feedback_only",
+      "task": "dsa_decode_fwd",
+      "shape": "t2_topk2048",
+      "repeat": 3,
+      "arm": "feedback_only",
+      "block": "t2_topk2048-r3",
+      "order": 19,
+      "task_spec": "inputs/dsa_decode_fwd-t2_topk2048.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "dsa_decode_fwd-t2_topk2048-r3-raw_metrics",
+      "task": "dsa_decode_fwd",
+      "shape": "t2_topk2048",
+      "repeat": 3,
+      "arm": "raw_metrics",
+      "block": "t2_topk2048-r3",
+      "order": 20,
+      "task_spec": "inputs/dsa_decode_fwd-t2_topk2048.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "gdn_fwd-t8192_n20-r3-feedback_only",
+      "task": "gdn_fwd",
+      "shape": "t8192_n20",
+      "repeat": 3,
+      "arm": "feedback_only",
+      "block": "t8192_n20-r3",
+      "order": 21,
+      "task_spec": "inputs/gdn_fwd-t8192_n20.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "gdn_fwd-t8192_n20-r3-raw_metrics",
+      "task": "gdn_fwd",
+      "shape": "t8192_n20",
+      "repeat": 3,
+      "arm": "raw_metrics",
+      "block": "t8192_n20-r3",
+      "order": 22,
+      "task_spec": "inputs/gdn_fwd-t8192_n20.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "gdn_fwd-t8192_n20-r3-grouped_metrics",
+      "task": "gdn_fwd",
+      "shape": "t8192_n20",
+      "repeat": 3,
+      "arm": "grouped_metrics",
+      "block": "t8192_n20-r3",
+      "order": 23,
+      "task_spec": "inputs/gdn_fwd-t8192_n20.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "gdn_fwd-t5709_n2-r3-raw_metrics",
+      "task": "gdn_fwd",
+      "shape": "t5709_n2",
+      "repeat": 3,
+      "arm": "raw_metrics",
+      "block": "t5709_n2-r3",
+      "order": 24,
+      "task_spec": "inputs/gdn_fwd-t5709_n2.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "gdn_fwd-t5709_n2-r3-grouped_metrics",
+      "task": "gdn_fwd",
+      "shape": "t5709_n2",
+      "repeat": 3,
+      "arm": "grouped_metrics",
+      "block": "t5709_n2-r3",
+      "order": 25,
+      "task_spec": "inputs/gdn_fwd-t5709_n2.json",
+      "prompt": "inputs/main-prompt.txt"
+    },
+    {
+      "id": "gdn_fwd-t5709_n2-r3-feedback_only",
+      "task": "gdn_fwd",
+      "shape": "t5709_n2",
+      "repeat": 3,
+      "arm": "feedback_only",
+      "block": "t5709_n2-r3",
+      "order": 26,
+      "task_spec": "inputs/gdn_fwd-t5709_n2.json",
+      "prompt": "inputs/main-prompt.txt"
+    }
+  ],
+  "pilot_job_ids": [
+    "gdn_fwd-t8192_n20-r1-raw_metrics",
+    "gdn_fwd-t8192_n20-r1-grouped_metrics",
+    "gdn_fwd-t8192_n20-r1-feedback_only",
+    "gdn_fwd-t5709_n2-r1-grouped_metrics",
+    "gdn_fwd-t5709_n2-r1-feedback_only",
+    "gdn_fwd-t5709_n2-r1-raw_metrics",
+    "dsa_decode_fwd-t2_topk2048-r1-feedback_only",
+    "dsa_decode_fwd-t2_topk2048-r1-raw_metrics",
+    "dsa_decode_fwd-t2_topk2048-r1-grouped_metrics"
+  ],
+  "limits": {
+    "active_seconds": 7200,
+    "budget_tokens": 1000000,
+    "wall_seconds": 86400
+  },
+  "max_parallel_agents": 1,
+  "gpu_concurrency": 1,
+  "randomization_seed": 20261104,
+  "continuation": {
+    "same_session": true,
+    "stop_on_target": false,
+    "target_milestone": 1.2,
+    "no_progress_turn_cap": 3
+  },
+  "profiling": {
+    "sections": [
+      "SpeedOfLight",
+      "LaunchStats",
+      "Occupancy",
+      "SchedulerStats",
+      "WarpStateStats",
+      "MemoryWorkloadAnalysis"
+    ],
+    "launch_cap": 64,
+    "timeout_seconds": 600,
+    "trigger": "every new correctness-passing evaluated source; cached on source hash within session",
+    "all_arms_collect": true,
+    "rule_prose_exposed": false,
+    "included_in_active_budget": true,
+    "no_extra_profile_endpoint": true,
+    "canonical_csv_max_bytes": 1048576,
+    "oversize_policy": "withhold entire panel in all arms; flag for pilot qualification review; no selective metric clipping"
+  },
+  "validation": {
+    "seeds": [
+      101,
+      102,
+      103
+    ],
+    "timing_repetitions": 3,
+    "candidates": [
+      "agent_selected",
+      "best_search_measured"
+    ],
+    "primary": "agent_selected independent repeated validation: deployment log-speedup with qualified-baseline 1x fallback for invalid/missing candidate; also report correctness and measured correct-only speedup",
+    "validation_feedback_to_agent": false,
+    "secondary": "best_search_measured independent validation, selected before viewing held-out results"
+  },
+  "launch_enabled": false,
+  "formal_runs_started": false,
+  "archive_note": "Offline protocol only. Launch disabled for distribution. See pilot.csv for observed runs."
+}

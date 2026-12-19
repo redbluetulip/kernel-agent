@@ -2,6 +2,19 @@
 
 在仓库根目录执行 `python -X utf8 analysis/recompute.py`。脚本只读本目录与 [experiments](../experiments/README.md) 的 CSV，标准库即可运行。
 
+## 历史分析脚本
+
+| 用途 | 入口 |
+|---|---|
+| A800 轮次审计与工作负载划分 | [audit_remote_rounds.cjs](a800/audit_remote_rounds.cjs) · [audit_historical_matrix.py](workload-partition/audit_historical_matrix.py) |
+| 轨迹索引、窗口与检索回放 | [build_index.py](trajectory/build_index.py) · [sample_windows.py](trajectory/sample_windows.py) · [archive_shortlist.py](trajectory/archive_shortlist.py) |
+| 中期报告跨运行分析与 GDN 案例 | [analyze.py](chapter3-cross-run/analyze.py) · [build_case.py](chapter3-gdn-goal-6h/build_case.py) · [提示对照复算](gdn-guidance/recompute.py) |
+| 公开基线测量与换算 | [measure.py](public-baselines/measure.py) · [rebase.py](public-baselines/rebase.py) · [calibrate_paged.py](public-baselines/calibrate_paged.py) |
+
+这些历史入口依赖完整轨迹、冻结测量或上游源码。部分会写入结果或更新报告，测量脚本还需要 GPU。直接从随附 CSV 复查数字请用本目录的 [recompute.py](recompute.py)。
+
+## 公开数据
+
 | 文件 | 数据范围与口径 |
 |---|---|
 | [runs.csv](runs.csv) | 20 条运行的 ID、任务、模型、有效预算、提交数、停因、两种分母及终验次数。空值表示不可用。 |

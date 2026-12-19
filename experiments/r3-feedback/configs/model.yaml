@@ -1,0 +1,14 @@
+# Public mock defaults only. No historical provider settings or prices.
+model: ""
+model_env: R3_MODEL
+base_url: https://example.invalid/v1
+base_url_env: R3_BASE_URL
+api_key_env: R3_API_KEY
+temperature: null
+reasoning_effort: null
+seed_supported: false
+token_parameter: max_tokens
+max_output_tokens: 4096
+timeout_seconds: 60
+retry_limit: 2
+pricing_per_million: {input: null, output: null}

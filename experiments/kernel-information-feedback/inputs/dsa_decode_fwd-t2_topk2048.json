@@ -1,0 +1,13 @@
+{
+  "name": "dsa_sparse_attention_h16_ckv512_kpe64_topk2048_ps64",
+  "fixed_axes": {
+    "num_tokens": 2,
+    "num_pages": 6419
+  },
+  "shape_set": {
+    "t2_topk2048": {
+      "num_tokens": 2,
+      "num_pages": 6419
+    }
+  }
+}

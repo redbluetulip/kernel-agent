@@ -1,0 +1,4 @@
+# Install into dedicated ./deps, not into the shared torch environment.
+safetensors==0.6.2
+packaging==25.0
+einops==0.8.1

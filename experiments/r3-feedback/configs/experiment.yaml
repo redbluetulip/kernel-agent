@@ -1,0 +1,27 @@
+schema_version: 1
+experiment_id: r3_fixed_parent_v1
+harness_root: ../../../KernelAgent
+kernelbench_root: ../../../KernelBench
+conditions: [full, cheap_shape, no_performance]
+generation_seeds: [1103, 2207, 3301, 4409]
+schedule_seed: 98173
+max_api_calls: 48
+evaluation:
+  timeout_seconds: 900
+  blocks: 5
+  trials_per_block: 10
+  warmup: 3
+  clear_l2_cache: true
+  correctness_seeds: [17, 29]
+  correctness_patterns: [normal, uniform, zero, alternating]
+  benchmark_seed: 714
+  require_exclusive_gpu: true
+selection:
+  bootstrap_replicates: 1000
+  bootstrap_seed: 5801
+  min_tau: 0.8
+  min_tau_ci_low: 0.6
+  min_top1_bootstrap_agreement: 0.8
+  max_full_regret: 0.02
+analysis:
+  effective_improvement: 0.03

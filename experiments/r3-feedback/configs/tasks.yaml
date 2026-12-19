@@ -1,0 +1,45 @@
+tasks:
+  rmsnorm:
+    semantics: 'NCHW RMSNorm over dim=1; eps=1e-5; no affine; out-of-place.'
+    dtype: bfloat16
+    layout: contiguous
+    atol: 0.02
+    rtol: 0.02
+    source: examples/optimize_02_rmsnorm/input.py
+    benchmark_source: KernelBench/level1/36_RMSNorm_.py
+    shapes:
+      - {id: small, dims: [2, 64, 32, 128], weight: 0.25}
+      - {id: medium, dims: [4, 128, 64, 256], weight: 0.25}
+      - {id: large, dims: [8, 256, 128, 256], weight: 0.25}
+      - {id: tail, dims: [3, 96, 33, 257], weight: 0.25}
+    cheap_shapes: [small]
+    pool:
+      - {id: w64_n4, BLOCK_W: 64, num_warps: 4}
+      - {id: w64_n8, BLOCK_W: 64, num_warps: 8}
+      - {id: w128_n4, BLOCK_W: 128, num_warps: 4}
+      - {id: w128_n8, BLOCK_W: 128, num_warps: 8}
+      - {id: w256_n4, BLOCK_W: 256, num_warps: 4}
+      - {id: w256_n8, BLOCK_W: 256, num_warps: 8}
+    checkpoints: {cp1: w256_n4, cp2: w128_n4}
+  matvec:
+    semantics: 'A[M,K] @ B[K,1] -> C[M,1]; FP32 accumulation; out-of-place.'
+    dtype: bfloat16
+    layout: contiguous
+    atol: 0.02
+    rtol: 0.02
+    source: examples/optimize_01_matvec/input.py
+    benchmark_source: KernelBench/level1/4_Matrix_vector_multiplication_.py
+    shapes:
+      - {id: small, dims: [128, 1024], weight: 0.25}
+      - {id: medium, dims: [512, 8192], weight: 0.25}
+      - {id: large, dims: [1024, 65536], weight: 0.25}
+      - {id: tail, dims: [257, 4097], weight: 0.25}
+    cheap_shapes: [small]
+    pool:
+      - {id: m16_k128, BLOCK_M: 16, BLOCK_K: 128}
+      - {id: m16_k256, BLOCK_M: 16, BLOCK_K: 256}
+      - {id: m64_k128, BLOCK_M: 64, BLOCK_K: 128}
+      - {id: m64_k256, BLOCK_M: 64, BLOCK_K: 256}
+      - {id: m128_k128, BLOCK_M: 128, BLOCK_K: 128}
+      - {id: m128_k256, BLOCK_M: 128, BLOCK_K: 256}
+    checkpoints: {cp1: m64_k128, cp2: m128_k256}
